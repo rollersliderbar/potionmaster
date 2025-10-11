@@ -1,0 +1,120 @@
+/* FEATURE: spellbook styling - makes it look magical af */
+.spellbook-container {
+    background-color: #1a1a2e;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 3px solid #e67e22;
+}
+
+.spellbook-container h2{
+    color: #e67e22;
+    margin-top: 0;
+    text-align: center;
+}
+
+.spells-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.spell-card {
+    background-color: #16213e;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.spell-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+    border-color: #2ecc71;
+}
+
+.spell-card.on-cooldown{
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #7f8c8d;
+}
+
+.spell-card.on-cooldown:hover{
+    transform: none;
+    box-shadow: none;
+}
+
+.spell-emoji {
+    font-size: 3em;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.spell-name{
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #3498db;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.spell-description {
+    font-size: 0.85em;
+    color: #bdc3c7;
+    text-align: center;
+    margin-bottom: 10px;
+    min-height: 40px;
+}
+
+.spell-cost {
+    text-align: center;
+    font-size: 0.9em;
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.spell-cooldown-timer{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* active spell effects indicator */
+.active-effects-container{
+    margin-top: 15px;
+    padding: 10px;
+    background-color: rgba(46, 204, 113, 0.1);
+    border-radius: 8px;
+    border: 1px dashed #2ecc71;
+}
+
+.active-effect-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    margin: 5px 0;
+    background-color: rgba(52, 152, 219, 0.2);
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.effect-name{
+    color: #3498db;
+    font-weight: bold;
+}
+
+.effect-timer {
+    color: #2ecc71;
+    font-family: monospace;
+}
