@@ -2,7 +2,9 @@ import React from 'react';
 
 
 
+
 //potion brewin display n buton
+
 
 
 interface PotionBrewingProps {
@@ -15,6 +17,7 @@ interface PotionBrewingProps {
 
 
 
+
 const PotionBrewing: React.FC<PotionBrewingProps> = ({ 
     potion_count, 
     total_brews, 
@@ -23,10 +26,13 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
 }) => {
 
 
+
     console.log("PotionBrewing componet renderd, potions:", potion_count);
 
 
+
     let debug_potion_placeholder = 0;  
+
 
 
 
@@ -39,6 +45,7 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
                 <span className="potion-amount">{potion_count}</span>
                 <span className="potion-label"> potions</span>
             </div>
+
 
 
 
@@ -65,10 +72,12 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
 
 
 
+
             
             <p style={{ fontSize: '12px', color: 'gray', marginTop: '10px' }}>
                 Debug: debug_potion_placeholder = {debug_potion_placeholder}
             </p>
+
 
 
             <p style={{
@@ -81,6 +90,7 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
         </div>
     );
 };
+
 
 
 

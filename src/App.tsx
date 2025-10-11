@@ -4,11 +4,12 @@ import Spellbook from './Spellbook';
 import WizardSetup from './WizardSetup';
 import PotionBrewing from './PotionBrewing';
 import IngredientCatcher from './IngredientCatcher';
+import UpgradeShop from './UpgradeShop';
 
 
-
+     
 //splitted code into files
-
+        
 
 const App = () => {
     console.log("potian paniccc");
@@ -213,19 +214,31 @@ const handlePotionBrewClickWithBubbleEffect = () => {
 
 
 
+    //upgrade purchase handlr
+    const handleUpgradePurchase = (upgrade_id: number, cost: number, bonus: number) => {
+        console.log("upgrade purchse calback, id:", upgrade_id, "cost:", cost, "bonus:", bonus);
+
+
+
+
+        const new_potion_count = potion_count - cost;
+        setPotionCount(new_potion_count);
+        console.log("potions aftr purchse:", new_potion_count);
+
+
+
+
+        const new_potions_per_brew = potions_per_brew + bonus;
+        setPotionsPerBrew(new_potions_per_brew);
+        console.log("potions per brew updated frm", potions_per_brew, "to", new_potions_per_brew);
+    };
+
+
+
+
     
 
 
-
-
-    // TODO quest stuff later
-    // const handleQuestRewardWithManaBonus = (reward: number) => { ... }
-
-
-
-
-    // TODO upgrades mayb
-    // const handleCauldronUpgradeAndUpdateStats = (cost, upgrade_id) => { ... }
 
 
 
@@ -280,6 +293,16 @@ const handlePotionBrewClickWithBubbleEffect = () => {
                 potion_count={potion_count}
                 onCastSpell={handleSpellCast}
                 onSpellEffect={handleSpellEffect}
+            />
+
+
+
+
+            
+            <UpgradeShop 
+                potion_count={potion_count}
+                potions_per_brew={potions_per_brew}
+                onPurchaseUpgrade={handleUpgradePurchase}
             />
 
 

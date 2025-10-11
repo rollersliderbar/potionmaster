@@ -2,7 +2,9 @@ import React from 'react';
 
 
 
+
 //wizzard name input
+
 
 
 interface WizardSetupProps {
@@ -13,10 +15,13 @@ interface WizardSetupProps {
 
 
 
+
 const WizardSetup: React.FC<WizardSetupProps> = ({ wizard_name, onNameChange }) => {
 
 
+
     console.log("WizardSetup componet renderd");
+
 
 
 
@@ -25,8 +30,10 @@ const WizardSetup: React.FC<WizardSetupProps> = ({ wizard_name, onNameChange }) 
         console.log("wizard name inpt changed");
 
 
+
         const inputValue = event.target.value;
         console.log('new inpt value:', inputValue);
+
 
 
 
@@ -45,10 +52,12 @@ const WizardSetup: React.FC<WizardSetupProps> = ({ wizard_name, onNameChange }) 
 
 
 
+
         if (inputValue === '') {
             console.log('empty name lol');
         }
     };
+
 
 
 
@@ -82,6 +91,7 @@ const WizardSetup: React.FC<WizardSetupProps> = ({ wizard_name, onNameChange }) 
 
 
 
+
             {wizard_name && (
                 <p className='wizard-display'>
                     Current wizard: <strong>{wizard_name}</strong>
@@ -90,6 +100,7 @@ const WizardSetup: React.FC<WizardSetupProps> = ({ wizard_name, onNameChange }) 
         </div>
     );
 };
+
 
 
 
