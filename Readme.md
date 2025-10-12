@@ -1,1 +1,0 @@
-i mean amma commit soon dw fam, am almost done withhh app.tsx

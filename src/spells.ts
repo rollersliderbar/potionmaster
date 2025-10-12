@@ -11,7 +11,7 @@ export interface Spell  {
     cost: number;  // potion cost to cast
     description: string;
     effect_duration?: number;  // in seconds, if its a buff spell
-    cooldown: number;  // seconds before can cast again
+    cooldown: number;  
 }
 
 
@@ -45,14 +45,14 @@ export const available_spells: Spell[] = [
         cost: 5,
         description: 'instant +3 potions boom',
         cooldown: 5
+    },
+    {
+        id: 4,
+        name: 'Lucky Charm',
+        emoji: '🍀',
+        cost: 20,
+        description: 'ingredients worth 2x potions for 12 sec',
+        effect_duration: 12,
+        cooldown: 25
     }
 ];
-
-
-
-
-
-// helper func to get spell by id
-export const getSpellById = (spell_id: number): Spell | undefined => {
-    return available_spells.find(spell => spell.id === spell_id);
-};
