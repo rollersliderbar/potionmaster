@@ -36,22 +36,21 @@ const IngredientCatcher: React.FC<IngredientCatcherProps> = ({
     useEffect(() => {
         if (!lab_loaded) return;
 
-        // UNPREDICTABLE spawn rate - sometimes slow, sometimes FAST af
+       
         const randomness_factor = Math.random();
-        let base_spawn_rate = 1800; // Slightly slower for easier catching
-        
+        let base_spawn_rate = 1800; 
 
         // random speed variations
         if (randomness_factor < 0.15) {
-            base_spawn_rate = 700; // Made slower
+            base_spawn_rate = 700; 
             console.log("SUPER FAST MODE ACTIVATED!")
         } else if (randomness_factor < 0.3) {
-            base_spawn_rate = 2800; // Made slower
+            base_spawn_rate = 2800; 
             console.log("slow mode lol")
         } else if (randomness_factor < 0.5) {
-            base_spawn_rate = 1000; // Made slower
+            base_spawn_rate = 1000; 
         } else {
-            base_spawn_rate = 1500; // normal - made slower
+            base_spawn_rate = 1500; // nor
         }
         
         

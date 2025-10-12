@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/2po/',  // for github pages - change this to your repo name
+  base: '/2po/potionmaster/',  // Correct path for GitHub Pages subfolder
 })
