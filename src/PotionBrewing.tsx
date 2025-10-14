@@ -20,6 +20,7 @@ const BREW_RECIPES = [
         id: 1,
         name: 'Healing Potion',
         emoji: '🧪',
+
         ingredients: { '🍄': 2, '🌿': 1 } as {[key: string]: number},
         description: 'Restore vitality'
     },
@@ -28,6 +29,8 @@ const BREW_RECIPES = [
         name: 'Mana Elixir',
         emoji: '✨',
         ingredients: { '⭐': 2, '💧': 1 } as {[key: string]: number},
+
+
         description: 'Mystical energy'
     },
     {
@@ -40,6 +43,8 @@ const BREW_RECIPES = [
     {
         id: 4,
         name: 'Star Potion',
+
+
         emoji: '⭐',
         ingredients: { '⭐': 2, '🍄': 2, '💧': 1 } as {[key: string]: number},
         description: 'Celestial power'
@@ -49,18 +54,25 @@ const BREW_RECIPES = [
 
 
 
+
+
 const PotionBrewing: React.FC<PotionBrewingProps> = ({ 
     potion_count, 
     ingredient_inventory,
     onBrew,
     unlocked_features,
-    // magic_power - could be used for visual effects mayb
+    
 }) => {
+
+
+
     console.log("PotionBrewing loaded, potion count:", potion_count)
     
     
+
     
     const [selected_recipe, setSelectedRecipe] = useState(BREW_RECIPES[0]);
+
 
 
 
@@ -73,10 +85,15 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
         
         const success = onBrew(selected_recipe.ingredients);
         if (success) {
+
+
+
             console.log("brew successful!")
         } else {
             console.log("brew failed - not enough ingredients")
         }
+
+
 
 
 
@@ -88,10 +105,19 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
         const cost_multiplier = unlocked_features.has('magic_aura') ? 0.75 : 1;
         console.log("checking if can brew:", recipe.name, "cost multiplier:", cost_multiplier)
         
+
+
         
+
+
         
+
+
         for (const [emoji, required] of Object.entries(recipe.ingredients)) {
             const adjusted_cost = Math.ceil(required * cost_multiplier);
+
+
+            
             const have = ingredient_inventory[emoji] || 0;
             console.log("ingredient:", emoji, "need:", adjusted_cost, "have:", have)
             if (have < adjusted_cost) {
@@ -100,6 +126,7 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
         }
         return true;
     };
+
 
 
 
@@ -114,6 +141,8 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
 
 
     return (
+
+
         <div className="brewing-section">
             <div className="section-header">
                 <div className="potion-counter-large">
@@ -123,6 +152,7 @@ const PotionBrewing: React.FC<PotionBrewingProps> = ({
                         <div className="counter-label">Potions Brewed</div>
                     </div>
                 </div>
+
             </div>
 
 

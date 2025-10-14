@@ -1,5 +1,4 @@
-/* Global Reset & Base Styles */
-/* basic styles for the whole app lol */
+/*smol css*/
 
 
 * {
@@ -28,9 +27,12 @@ body {
 
 
 
+
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
+
 
 button {
   font-family: inherit;
